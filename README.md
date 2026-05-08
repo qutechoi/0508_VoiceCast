@@ -13,7 +13,7 @@
 
 > 현재 MVP는 외부 TTS API 없이 동작하도록 데모 WAV를 생성합니다. 이후 `voicecast/tts.py`의 `synthesize_demo_audio()`를 VibeVoice, edge-tts, ElevenLabs, OpenAI TTS 등으로 교체하면 실제 음성 합성 앱으로 확장할 수 있습니다.
 
-## 빠른 시작
+## 빠른 시작: FastAPI 로컬 버전
 
 ```bash
 git clone https://github.com/qutechoi/0508_VoiceCast.git
@@ -28,6 +28,38 @@ python -m voicecast
 
 ```text
 http://127.0.0.1:8000
+```
+
+## Cloudflare Pages 배포
+
+Cloudflare Pages는 Python FastAPI 서버를 직접 실행하지 않으므로, 이 레포에는 서버 없이 브라우저에서 동작하는 Pages 전용 정적 버전도 포함되어 있습니다.
+
+로컬에서 정적 번들 생성:
+
+```bash
+python scripts/export_pages.py
+```
+
+생성 결과:
+
+```text
+dist/
+├── index.html
+└── static/
+```
+
+Cloudflare Dashboard에서 배포할 때:
+
+- Framework preset: `None`
+- Build command: `python scripts/export_pages.py`
+- Build output directory: `dist`
+
+Wrangler로 배포할 때:
+
+```bash
+npx wrangler login
+python scripts/export_pages.py
+npx wrangler pages deploy dist --project-name 0508-voicecast
 ```
 
 ## API 사용 예시

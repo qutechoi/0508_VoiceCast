@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 *.pyc
 generated/
+dist/
 .DS_Store
 .env
 *.egg-info/
