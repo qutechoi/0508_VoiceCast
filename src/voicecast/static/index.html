@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>0508 VoiceCast</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">0508 VoiceCast</p>
+        <h1>내 글을 팟캐스트처럼 읽어주는 앱</h1>
+        <p class="subtitle">글을 붙여넣으면 2인 진행자 대본으로 바꾸고, 바로 재생 가능한 오디오를 생성합니다.</p>
+      </section>
+
+      <section class="card">
+        <label>제목
+          <input id="title" value="오늘의 글" maxlength="120" />
+        </label>
+
+        <label>분위기
+          <select id="tone">
+            <option value="friendly">친근하게</option>
+            <option value="calm">차분하게</option>
+            <option value="energetic">활기차게</option>
+            <option value="news">뉴스처럼</option>
+            <option value="storytelling">스토리텔링</option>
+          </select>
+        </label>
+
+        <label>본문
+          <textarea id="text" rows="12" placeholder="팟캐스트로 바꾸고 싶은 글을 붙여넣으세요.">AI 도구를 이용해 매일 작은 앱을 만들어 보는 습관은 코딩 실력을 빠르게 끌어올립니다. 좋은 오픈소스 레포를 관찰하고, 내 문제에 맞게 작게 변형해보면 학습과 제품화가 동시에 일어납니다.</textarea>
+        </label>
+
+        <button id="generate">VoiceCast 만들기</button>
+      </section>
+
+      <section id="result" class="card result hidden">
+        <h2>생성 결과</h2>
+        <audio id="audio" controls></audio>
+        <h3>대본</h3>
+        <pre id="script"></pre>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
